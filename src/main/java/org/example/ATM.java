@@ -16,12 +16,11 @@ public class ATM {
     public void requestMoney(int amount) { setState(state.requestMoney(this, amount)); }
     public void ejectCard() { setState(state.ejectCard()); }
 
-    void setState(State newState) {
-        if (newState == state) {
-            return;
+    private void setState(State newState) {
+        while (newState != state) {
+            state = newState;
+            newState = state.onEnter(this);
         }
-        state = newState;
-        state.onEnter(this);
     }
 
     boolean isPinCorrect(String pin) { return correctPin.equals(pin); }

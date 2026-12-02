@@ -2,8 +2,9 @@ package org.example;
 
 public class NoMoneyState implements State {
     @Override
-    public void onEnter(ATM atm) {
+    public State onEnter(ATM atm) {
         System.out.println("В банкомате закончились деньги");
+        return this;
     }
 
     @Override

@@ -26,6 +26,8 @@ public class IdleState implements State {
     }
 
     @Override
-    public void onEnter(ATM atm) {
+    public State onEnter(ATM atm) {
+        return this;
+
     }
 }

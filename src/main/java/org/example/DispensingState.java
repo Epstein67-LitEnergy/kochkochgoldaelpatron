@@ -8,11 +8,11 @@ public class DispensingState implements State {
     }
 
     @Override
-    public void onEnter(ATM atm) {
+    public State onEnter(ATM atm) {
         atm.withdraw(amount);
         System.out.println("Выдано: " + amount);
         System.out.println("Заберите карту");
-        atm.setState(atm.getCash() > 0 ? new IdleState() : new NoMoneyState());
+        return atm.getCash() > 0 ? new IdleState() : new NoMoneyState();
     }
 
     @Override

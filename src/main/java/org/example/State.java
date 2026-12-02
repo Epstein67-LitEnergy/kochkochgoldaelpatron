@@ -6,5 +6,5 @@ public interface State {
     State requestMoney(ATM atm, int amount);
     State ejectCard();
 
-    void onEnter(ATM atm);
+    State onEnter(ATM atm);
 }
