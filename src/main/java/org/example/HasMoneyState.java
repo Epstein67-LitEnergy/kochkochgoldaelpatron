@@ -2,34 +2,37 @@ package org.example;
 
 public class HasMoneyState implements State {
     @Override
-    public void requestMoney(ATM atm, int amount) {
+    public State requestMoney(ATM atm, int amount) {
         if (amount <= 0) {
             System.out.println("Сумма должна быть больше нуля");
-        } else if (amount > atm.getCash()) {
-            System.out.println("Недостаточно денег. Доступно: " + atm.getCash());
-        } else {
-            atm.setState(new DispensingState(amount));
+            return this;
         }
+        if (amount > atm.getCash()) {
+            System.out.println("Недостаточно денег. Доступно: " + atm.getCash());
+            return this;
+        }
+        return new DispensingState(amount);
     }
 
     @Override
-    public void ejectCard(ATM atm) {
+    public State ejectCard() {
         System.out.println("Заберите карту");
-        atm.setState(new IdleState());
+        return new IdleState();
     }
 
     @Override
-    public void insertCard(ATM atm) {
+    public State insertCard() {
         System.out.println("Действие сейчас недоступно");
+        return this;
     }
 
     @Override
-    public void enterPin(ATM atm, String pin) {
+    public State enterPin(ATM atm, String pin) {
         System.out.println("Действие сейчас недоступно");
+        return this;
     }
 
     @Override
     public void onEnter(ATM atm) {
-
     }
 }

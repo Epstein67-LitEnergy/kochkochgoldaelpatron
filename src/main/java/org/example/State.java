@@ -1,11 +1,10 @@
 package org.example;
 
 public interface State {
-    void insertCard(ATM atm);
-    void enterPin(ATM atm, String pin);
-    void requestMoney(ATM atm, int amount);
-    void ejectCard(ATM atm);
+    State insertCard();
+    State enterPin(ATM atm, String pin);
+    State requestMoney(ATM atm, int amount);
+    State ejectCard();
 
-    // Вызывается при входе в состояние
     void onEnter(ATM atm);
 }

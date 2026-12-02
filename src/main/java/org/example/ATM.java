@@ -11,13 +11,15 @@ public class ATM {
         setState(cash > 0 ? new IdleState() : new NoMoneyState());
     }
 
-    public void insertCard() { state.insertCard(this); }
-    public void enterPin(String pin) { state.enterPin(this, pin); }
-    public void requestMoney(int amount) { state.requestMoney(this, amount); }
-    public void ejectCard() { state.ejectCard(this); }
+    public void insertCard() { setState(state.insertCard()); }
+    public void enterPin(String pin) { setState(state.enterPin(this, pin)); }
+    public void requestMoney(int amount) { setState(state.requestMoney(this, amount)); }
+    public void ejectCard() { setState(state.ejectCard()); }
 
-    // Методы ниже нужны только состояниям
     void setState(State newState) {
+        if (newState == state) {
+            return;
+        }
         state = newState;
         state.onEnter(this);
     }
